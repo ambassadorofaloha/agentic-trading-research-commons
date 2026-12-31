@@ -1,0 +1,5 @@
+checkpoint,shares,raw_price_usd,cash_usd,dividend_receivable_usd,equity_usd
+initial,10,100,0,0,1000
+day1_close,10,99,0,10,1000
+day2_open_after_sale,0,98,979,10,989
+day2_after_dividend,0,98,989,0,989

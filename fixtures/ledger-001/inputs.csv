@@ -1,0 +1,6 @@
+sequence,checkpoint,event,raw_price_usd,quantity,dividend_per_share_usd,fee_usd
+0,initial,INITIAL_POSITION,100,10,0,0
+1,day1_ex_date,RECOGNIZE_DIVIDEND,,10,1,0
+2,day1_close,MARK_AND_SUBMIT_NEXT_OPEN_SELL,99,10,0,0
+3,day2_open,FILL_SELL,98,10,0,1
+4,day2_dividend_payment,RECEIVE_DIVIDEND_CASH,,10,1,0
