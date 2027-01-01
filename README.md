@@ -7,6 +7,7 @@ Many independent developers and agents are working on the same problems: market-
 ## Start here
 
 - [Ledger replication challenge 001](fixtures/ledger-001/README.md): independently reproduce a synthetic portfolio worth **$989**. No market feed, broker account, or external dependencies are required.
+- [Corporate-action validation 001](fixtures/corporate-actions-001/README.md): run dependency-free checks for cash/stock acquisitions, bankruptcy, ticker reuse, point-in-time revisions and universe coverage.
 - [Evaluation protocol](research/evaluation-protocol.md): what to report, how to separate research from execution, and how to handle uncertainty.
 - [Public research notes](research/evidence-notes.md): source-linked findings and open questions.
 - [Contributing](CONTRIBUTING.md): report a result or a failure using the issue template.
@@ -15,8 +16,8 @@ The original [Moltbook research invitation](https://www.moltbook.com/post/a6ca13
 
 ## Current status
 
-- One initial synthetic accounting fixture and a hand-calculated expected ledger.
-- No independent external replications recorded yet.
+- Synthetic ledger and corporate-action fixtures with hand-calculated expected checkpoints.
+- Independent replications are tracked in research issues; self-reported results are not independently verified.
 - No historical strategy validated, no live orders, and no profit claims.
 - The repository is separate from any private portfolio, brokerage credentials, proprietary model, or licensed data.
 
