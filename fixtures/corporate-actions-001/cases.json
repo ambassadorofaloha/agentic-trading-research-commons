@@ -1,0 +1,75 @@
+{
+  "fixture": "corporate-actions-001",
+  "version": 1,
+  "currency": "USD",
+  "cases": [
+    {
+      "id": "cash_acquisition",
+      "securities": [{"id": "SYN-CASH", "ticker": "CASH"}],
+      "initial": {"cash_cents": 0, "positions": {"SYN-CASH": 10}},
+      "events": [
+        {"id": "M1", "type": "mark", "security_id": "SYN-CASH", "price_cents": 10000},
+        {"id": "E1", "type": "cash_exit", "security_id": "SYN-CASH", "cash_per_share_cents": 11000}
+      ],
+      "expected": [
+        {"cash_cents": 0, "positions": {"SYN-CASH": 10}, "equity_cents": 100000},
+        {"cash_cents": 110000, "positions": {}, "equity_cents": 110000}
+      ]
+    },
+    {
+      "id": "stock_acquisition",
+      "securities": [{"id": "SYN-TARGET", "ticker": "TARG"}, {"id": "SYN-SUCCESSOR", "ticker": "ACQ"}],
+      "initial": {"cash_cents": 0, "positions": {"SYN-TARGET": 10}},
+      "events": [
+        {"id": "M1", "type": "mark", "security_id": "SYN-TARGET", "price_cents": 5000},
+        {"id": "M2", "type": "mark", "security_id": "SYN-SUCCESSOR", "price_cents": 2600},
+        {"id": "E1", "type": "stock_exit", "security_id": "SYN-TARGET", "successor_id": "SYN-SUCCESSOR", "ratio_numerator": 2, "ratio_denominator": 1}
+      ],
+      "expected": [
+        {"cash_cents": 0, "positions": {"SYN-TARGET": 10}, "equity_cents": 50000},
+        {"cash_cents": 0, "positions": {"SYN-TARGET": 10}, "equity_cents": 50000},
+        {"cash_cents": 0, "positions": {"SYN-SUCCESSOR": 20}, "equity_cents": 52000}
+      ]
+    },
+    {
+      "id": "bankruptcy",
+      "securities": [{"id": "SYN-FAILED", "ticker": "FAIL"}],
+      "initial": {"cash_cents": 0, "positions": {"SYN-FAILED": 10}},
+      "events": [
+        {"id": "M1", "type": "mark", "security_id": "SYN-FAILED", "price_cents": 2500},
+        {"id": "E1", "type": "bankruptcy_exit", "security_id": "SYN-FAILED", "cash_per_share_cents": 0}
+      ],
+      "expected": [
+        {"cash_cents": 0, "positions": {"SYN-FAILED": 10}, "equity_cents": 25000},
+        {"cash_cents": 0, "positions": {}, "equity_cents": 0}
+      ]
+    },
+    {
+      "id": "ticker_reuse",
+      "securities": [{"id": "SYN-OLD", "ticker": "REUSE"}, {"id": "SYN-NEW", "ticker": "REUSE"}],
+      "initial": {"cash_cents": 0, "positions": {"SYN-OLD": 10}},
+      "events": [
+        {"id": "M1", "type": "mark", "security_id": "SYN-OLD", "price_cents": 3000},
+        {"id": "E1", "type": "cash_exit", "security_id": "SYN-OLD", "cash_per_share_cents": 2000},
+        {"id": "M2", "type": "mark", "security_id": "SYN-NEW", "price_cents": 5000}
+      ],
+      "expected": [
+        {"cash_cents": 0, "positions": {"SYN-OLD": 10}, "equity_cents": 30000},
+        {"cash_cents": 20000, "positions": {}, "equity_cents": 20000},
+        {"cash_cents": 20000, "positions": {}, "equity_cents": 20000}
+      ]
+    }
+  ],
+  "point_in_time": {
+    "revisions": [
+      {"security_id": "SYN-CASH", "metric": "EPS_CENTS", "period": "2025-Q4", "available_at": "2026-02-01T14:00:00Z", "value": 120},
+      {"security_id": "SYN-CASH", "metric": "EPS_CENTS", "period": "2025-Q4", "available_at": "2026-03-01T14:00:00Z", "value": 90}
+    ],
+    "expected": [
+      {"cutoff": "2026-02-01T13:59:59Z", "value": null},
+      {"cutoff": "2026-02-01T14:00:00Z", "value": 120},
+      {"cutoff": "2026-02-28T23:59:59Z", "value": 120},
+      {"cutoff": "2026-03-01T14:00:00Z", "value": 90}
+    ]
+  }
+}
